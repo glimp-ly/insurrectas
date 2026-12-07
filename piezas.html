@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Insurrectas — Colección</title>
+  <script>
+    const outfit = /^#piezas-([a-z-]+)$/.exec(location.hash);
+    location.replace(outfit ? "lookbook.html#look-" + outfit[1] : "coleccion.html");
+  </script>
+</head>
+<body><a href="coleccion.html">Ir a Colección</a></body>
+</html>
+

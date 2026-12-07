@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Insurrectas. Un lookbook de sastrería contemporánea, líneas asimétricas y detalles dorados.">
+  <meta name="theme-color" content="#1b100e">
+  <title>Insurrectas — ADN de la colección</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="collection.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip" href="#contenido">Ir al contenido</a>
+  <header class="masthead">
+    <a class="wordmark" href="index.html" aria-label="Insurrectas, inicio">Insurrectas</a>
+    <nav class="primary-nav" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="coleccion.html">Colección</a>
+      <a href="galeria.html">Galería fotográfica</a>
+      <a href="adn.html" aria-current="page">ADN de la colección</a>
+    </nav>
+    <div class="tools">
+      <button class="search-icon" data-open="search" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg></button>
+      <button class="menu-icon" data-open="menu" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+    </div>
+  </header>
+  <main id="contenido" class="adn wrap">
+    <section class="adn-origin" id="origen" aria-labelledby="origin-title">
+      <p class="eyebrow">ADN de la colección</p>
+      <h1 id="origin-title">Origen de la colección</h1>
+      <p class="adn-text">Insurrectas nace de una pregunta fundamental: ¿por qué una mujer debe adoptar la rigidez masculina para proyectar autoridad? La colección toma como punto de partida la estética icónica del Power Suit de los años 80, símbolo histórico de la irrupción femenina en los espacios de poder, para someterlo a un proceso de deconstrucción contemporánea. Conservamos la estructura impecable, la fuerza visual y el liderazgo de la sastrería clásica, pero rompemos sus reglas más estrictas al eliminar mangas, abrir espaldas, desplazar ejes y liberar las caídas. El resultado es una armadura fluida diseñada para mujeres que lideran bajo sus propios términos, sin sacrificar jamás su comodidad ni su libertad de movimiento.</p>
+    </section>
+
+    <section class="adn-archetypes" id="arquetipos" aria-labelledby="archetypes-title">
+      <h2 id="archetypes-title">Arquetipos de la colección</h2>
+      <div class="archetype-grid">
+        <article>
+          <h3>Gobernante</h3>
+          <p>La Gobernante se reconoce en los hombros marcados, los cuellos definidos y la cintura entallada.</p>
+        </article>
+        <article>
+          <h3>Rebelde</h3>
+          <p>La Rebelde altera esa estructura con espaldas abiertas, paneles cruzados y drapeados que cambian la línea de la prenda.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="adn-palette" id="paleta" aria-labelledby="palette-title">
+      <div class="color-story">
+        <div>
+          <h2 id="palette-title">La paleta</h2>
+          <p>El negro, el azul noche y el gris grafito definen la base de sastrería. El borgoña aporta profundidad y los botones dorados destacan los cierres, el cuello y la cintura.</p>
+        </div>
+        <ul class="swatches" aria-label="Colores de la colección">
+          <li class="swatch-black">Negro</li><li class="swatch-navy">Azul noche</li><li class="swatch-graphite">Gris grafito</li><li class="swatch-wine">Borgoña</li><li class="swatch-gold">Dorado</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="footer wrap"><a class="wordmark" href="index.html">Insurrectas</a><a class="text-link" href="#">Volver arriba <span aria-hidden="true">↑</span></a></footer>
+
+  <dialog id="menu" aria-labelledby="menu-title">
+    <form method="dialog"><button class="close" aria-label="Cerrar">×</button></form>
+    <h2 id="menu-title">Insurrectas</h2>
+    <nav class="dialog-links" aria-label="Menú de la colección">
+      <a href="index.html">Inicio</a>
+      <a href="coleccion.html">Colección</a>
+      <a href="galeria.html">Galería fotográfica</a>
+      <a href="adn.html" aria-current="page">ADN de la colección</a>
+    </nav>
+  </dialog>
+  <dialog id="search" aria-labelledby="search-title">
+    <form method="dialog"><button class="close" aria-label="Cerrar">×</button></form>
+    <h2 id="search-title">Buscar en la colección</h2>
+    <label class="sr-only" for="query">Buscar prendas, vistas o secciones</label>
+    <input id="query" type="search" placeholder="Prenda, vista o sección" autocomplete="off" autofocus>
+    <div id="results" class="dialog-links" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>
