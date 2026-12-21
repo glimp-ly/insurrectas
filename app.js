@@ -1,14 +1,3 @@
-const heroFilm = document.querySelector(".hero-film");
-if (heroFilm) {
-  heroFilm.addEventListener("playing", () => heroFilm.classList.add("is-playing"));
-  const showCover = () => heroFilm.classList.remove("is-playing");
-  heroFilm.addEventListener("ended", showCover);
-  heroFilm.addEventListener("error", showCover);
-  window.setTimeout(() => {
-    heroFilm.play().catch(showCover);
-  }, 2000);
-}
-
 if (document.querySelector(".hero") && location.hash === "#coleccion") {
   location.replace("coleccion.html#coleccion");
 }
