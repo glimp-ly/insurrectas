@@ -1,3 +1,24 @@
+const introFilm = document.querySelector(".intro-film");
+if (introFilm) {
+  const startButton = document.querySelector(".film-start");
+  function playWithSound() {
+    introFilm.muted = false;
+    introFilm.play().catch((error) => {
+      if (error.name === "NotAllowedError" && introFilm.paused) startButton.hidden = false;
+    });
+  }
+  startButton.addEventListener("click", playWithSound);
+  introFilm.addEventListener("play", () => { startButton.hidden = true; });
+
+  const observer = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      observer.disconnect();
+      if (introFilm.paused && introFilm.currentTime === 0) playWithSound();
+    }
+  });
+  observer.observe(introFilm);
+}
+
 if (document.querySelector(".hero") && location.hash === "#coleccion") {
   location.replace("coleccion.html#coleccion");
 }
