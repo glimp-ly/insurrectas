@@ -212,8 +212,31 @@ dialog input { width: 100%; padding: .75rem; color: inherit; background: var(--d
 @media (max-width: 760px) {
   .adn-origin { grid-template-columns: 1fr; }
 }
-.adn-archetypes { border-top: 1px solid var(--line); padding-block: clamp(2.25rem, 5vw, 5rem); }
-.archetype-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.4rem, 4vw, 4rem); margin-top: clamp(1.5rem, 3.5vw, 3.25rem); }
+.adn-archetypes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(12rem, 17vw, 15rem);
+  grid-template-areas: "title photo" "profiles photo";
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(1.5rem, 3vw, 3rem) clamp(2rem, 5vw, 5rem);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(1.5rem, 2.5vw, 2.5rem);
+}
+.adn-archetypes > h2 { grid-area: title; align-self: end; }
+.archetype-photo { grid-area: photo; height: auto; align-self: center; }
+.archetype-grid {
+  grid-area: profiles;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.4rem, 4vw, 4rem);
+}
+@media (max-width: 760px) {
+  .adn-archetypes {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas: "title" "profiles" "photo";
+  }
+  .archetype-photo { width: min(100%, 15rem); justify-self: center; }
+}
 .archetype-grid article { border-top: 1px solid var(--line); padding-top: 1rem; }
 .archetype-grid h3 { color: var(--gold); font-size: clamp(1.45rem, 3vw, 2.5rem); font-weight: 400; }
 .archetype-grid p { max-width: 43ch; margin-top: .55rem; color: var(--muted); font-size: 1.06rem; line-height: 1.55; }
@@ -235,9 +258,8 @@ dialog input { width: 100%; padding: .75rem; color: inherit; background: var(--d
 .intro-player { position: relative; }
 .film-start {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  top: .8rem;
+  right: .8rem;
   padding: .8rem 1.1rem;
   border: 1px solid var(--gold);
   border-radius: .5rem;

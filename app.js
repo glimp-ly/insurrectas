@@ -1,19 +1,39 @@
 const introFilm = document.querySelector(".intro-film");
 if (introFilm) {
   const startButton = document.querySelector(".film-start");
-  function playWithSound() {
-    introFilm.muted = false;
-    introFilm.play().catch((error) => {
-      if (error.name === "NotAllowedError" && introFilm.paused) startButton.hidden = false;
-    });
+  async function startFilm() {
+    try {
+      await introFilm.play();
+    } catch (error) {
+      if (error.name !== "NotAllowedError") return;
+      introFilm.muted = true;
+      startButton.hidden = false;
+      try {
+        await introFilm.play();
+      } catch (mutedError) {
+        if (mutedError.name === "NotAllowedError") startButton.textContent = "Reproducir con sonido";
+      }
+    }
   }
-  startButton.addEventListener("click", playWithSound);
-  introFilm.addEventListener("play", () => { startButton.hidden = true; });
+
+  startButton.addEventListener("click", () => {
+    introFilm.muted = false;
+    introFilm.play().then(() => { startButton.hidden = true; }).catch(() => {
+      startButton.hidden = false;
+      startButton.textContent = "Reproducir con sonido";
+    });
+  });
+  introFilm.addEventListener("volumechange", () => {
+    if (!introFilm.muted && !introFilm.paused) startButton.hidden = true;
+  });
+  introFilm.addEventListener("playing", () => {
+    if (!introFilm.muted) startButton.hidden = true;
+  });
 
   const observer = new IntersectionObserver((entries) => {
     if (entries.some((entry) => entry.isIntersecting)) {
       observer.disconnect();
-      if (introFilm.paused && introFilm.currentTime === 0) playWithSound();
+      if (introFilm.paused && introFilm.currentTime === 0) startFilm();
     }
   });
   observer.observe(introFilm);
