@@ -114,3 +114,20 @@ function showResults() {
 query.addEventListener("input", showResults);
 
 
+
+const photoViewer = document.querySelector("#photo-viewer");
+if (photoViewer) {
+  const enlargedPhoto = photoViewer.querySelector("img");
+  document.querySelectorAll(".gallery-photo").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      enlargedPhoto.alt = link.querySelector("img").alt;
+      enlargedPhoto.src = link.href;
+      photoViewer.showModal();
+    });
+  });
+  photoViewer.addEventListener("click", (event) => {
+    if (event.target === photoViewer) photoViewer.close();
+  });
+}
